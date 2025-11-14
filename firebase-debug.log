@@ -1,0 +1,109 @@
+[debug] [2025-11-14T03:53:38.510Z] ----------------------------------------------------------------------
+[debug] [2025-11-14T03:53:38.522Z] Command:       /data/data/com.termux/files/usr/bin/node /data/data/com.termux/files/usr/bin/firebase deploy --only hosting --debug
+[debug] [2025-11-14T03:53:38.523Z] CLI Version:   11.23.0
+[debug] [2025-11-14T03:53:38.525Z] Platform:      android
+[debug] [2025-11-14T03:53:38.525Z] Node Version:  v22.20.0
+[debug] [2025-11-14T03:53:38.528Z] Time:          Fri Nov 14 2025 09:53:38 GMT+0600 (Bangladesh Standard Time)
+[debug] [2025-11-14T03:53:38.528Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-11-14T03:53:38.821Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-11-14T03:53:38.828Z] > authorizing via signed-in user (nurifatemajannat@gmail.com)
+[debug] [2025-11-14T03:53:38.829Z] [iam] checking project quick-quiz-v2 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2025-11-14T03:53:38.839Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/quick-quiz-v2:testIamPermissions [none]
+[debug] [2025-11-14T03:53:38.840Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/quick-quiz-v2:testIamPermissions x-goog-quota-user=projects/quick-quiz-v2
+[debug] [2025-11-14T03:53:38.840Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/quick-quiz-v2:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-11-14T03:53:40.604Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/quick-quiz-v2:testIamPermissions 200
+[debug] [2025-11-14T03:53:40.606Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/quick-quiz-v2:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-11-14T03:53:40.610Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/quick-quiz-v2 [none]
+[debug] [2025-11-14T03:53:41.302Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/quick-quiz-v2 200
+[debug] [2025-11-14T03:53:41.303Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/quick-quiz-v2 {"projectId":"quick-quiz-v2","projectNumber":"167634377622","displayName":"Quick Quiz V2","name":"projects/quick-quiz-v2","resources":{"hostingSite":"quick-quiz-v2"},"state":"ACTIVE","etag":"1_83e2de49-e80a-4af8-9fc8-26ae878890f3"}
+[info] 
+[info] === Deploying to 'quick-quiz-v2'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2025-11-14T03:53:41.325Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/versions [none]
+[debug] [2025-11-14T03:53:41.326Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2025-11-14T03:53:42.772Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/versions 200
+[debug] [2025-11-14T03:53:42.773Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/versions {"name":"projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[quick-quiz-v2]: beginning deploy... 
+[info] i  hosting[quick-quiz-v2]: found 18 files in public 
+[debug] [2025-11-14T03:53:42.813Z] [hosting] uploading with 200 concurrency
+[debug] [2025-11-14T03:53:42.829Z] [hosting] hash cache [cHVibGlj] stored for 18 files
+[debug] [2025-11-14T03:53:42.830Z] [hosting][hash queue][FINAL] {"max":6,"min":1,"avg":1,"active":0,"complete":18,"success":18,"errored":0,"retried":0,"total":18,"elapsed":13}
+[debug] [2025-11-14T03:53:42.832Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898:populateFiles [none]
+[debug] [2025-11-14T03:53:42.832Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898:populateFiles {"files":{"/admin.html":"ea75e9cd61e4f5fd013ade3014a1e213bcff6761b1af89c12ffc1683f7fbdc4f","/exam.html":"5c3834688e5f9bc80e402661ee93ec5bbe81221a1fcbe0ae85f02b1a00a501d4","/index.html":"4b21cc1a622724e9355e36c3028becaec09fe372c3169b4381850e05f89a2223","/login.html":"9fbca5ae8d0c9e1c2584c422a3740bc90f30053e27779c367f5cd6f58178d412","/results.html":"1939808144ec635c2b73ab8b9771399a8cfda6703c4053816fdabdf6fda0c274","/signup.html":"e4a02f77ef2bd53536fa431c3a25ff96eddb343ea7a7d96257d0ca1b9ff49c07","/css/admin.css":"40b648f3064a127cef32317708dc0afe5215c2aebc51666fb57da04b89a076d0","/css/exam.css":"9ac08edef2a5db9179ea9baef8cbeeaada71d84cba3221178385cd01364e0fc0","/css/login.css":"30d5136ff22b7155bf95e6572255a9cc13f14b9253365fe2b68019d82c081614","/css/results.css":"a94e5966fad8f22ab07e31953aa163860066209754e35042eb16c549581cdd43","/css/signup.css":"9b25881e7fcdf8558a6a2e2a9832bddf411066db21f536804d1fa561bc34ba62","/css/style.css":"9ae7269af2a1383f222f7969624139d76dfe3a1f80da168068a2f2bee401bbba","/images/logo.png":"4a3973458dbcd09cb15e2a3ba266ec22a07334840fedaaf573a918eb43455580","/js/admin.js":"73ad50bd9661ee700fc20352803e2f50df28f0d6526f8bbee61d43fa1939a241","/js/auth.js":"9fa721a35fd07223149f384c0320aff3f69528718ca08edbe24bf051a17212db","/js/exam.js":"687d465b37cf10d0f50c0a5587ec0b045f4338788e3a347b7e28679ccfba6eb7","/js/firebase-config.js":"9a82640d892ab691f47b581cccd60736b8abb3374a338c9cb23990079b15b3d4","/js/main.js":"ae8993017c2e6b9305bb0dcb56d6272ce30ecbe7d1002d33f9b37669df074169"}}
+[debug] [2025-11-14T03:53:43.364Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898:populateFiles 200
+[debug] [2025-11-14T03:53:43.365Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898:populateFiles {"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/quick-quiz-v2/versions/6a2b1ff55b72d898/files"}
+[debug] [2025-11-14T03:53:43.366Z] [hosting][populate queue][FINAL] {"max":539,"min":539,"avg":539,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":541}
+[debug] [2025-11-14T03:53:43.366Z] [hosting] uploads queued: 0
+[debug] [2025-11-14T03:53:43.367Z] [hosting][upload queue][FINAL] {"max":0,"min":9999999999,"avg":0,"active":0,"complete":0,"success":0,"errored":0,"retried":0,"total":0,"elapsed":1763092423367}
+[info] i  hosting: upload complete 
+[info] ✔  hosting[quick-quiz-v2]: file upload complete 
+[debug] [2025-11-14T03:53:43.369Z] [hosting] deploy completed after 586ms
+[debug] [2025-11-14T03:53:43.373Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(jpg|jpeg|gif|png|svg|webp|js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "max-age=31536000"
+            }
+          ]
+        }
+      ],
+      "site": "quick-quiz-v2"
+    },
+    "version": "projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898"
+  }
+]
+[info] i  hosting[quick-quiz-v2]: finalizing version... 
+[debug] [2025-11-14T03:53:43.384Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/versions/6a2b1ff55b72d898 updateMask=status%2Cconfig
+[debug] [2025-11-14T03:53:43.384Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/versions/6a2b1ff55b72d898 {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}],"headers":[{"glob":"**","headers":{"X-Frame-Options":"DENY","X-Content-Type-Options":"nosniff","X-XSS-Protection":"1; mode=block"}},{"glob":"**/*.@(jpg|jpeg|gif|png|svg|webp|js|css)","headers":{"Cache-Control":"max-age=31536000"}}]}}
+[debug] [2025-11-14T03:53:43.971Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/versions/6a2b1ff55b72d898 200
+[debug] [2025-11-14T03:53:43.972Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/versions/6a2b1ff55b72d898 {"name":"projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898","status":"FINALIZED","config":{"headers":[{"headers":{"X-XSS-Protection":"1; mode=block","X-Frame-Options":"DENY","X-Content-Type-Options":"nosniff"},"glob":"**"},{"headers":{"Cache-Control":"max-age=31536000"},"glob":"**/*.@(jpg|jpeg|gif|png|svg|webp|js|css)"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-11-14T03:53:42.438626Z","createUser":{"email":"nurifatemajannat@gmail.com"},"finalizeTime":"2025-11-14T03:53:43.985131Z","finalizeUser":{"email":"nurifatemajannat@gmail.com"}}
+[debug] [2025-11-14T03:53:43.972Z] [hosting] finalized version for quick-quiz-v2:[object Object]
+[info] ✔  hosting[quick-quiz-v2]: version finalized 
+[info] i  hosting[quick-quiz-v2]: releasing new version... 
+[debug] [2025-11-14T03:53:43.974Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/channels/live/releases versionName=projects%2F167634377622%2Fsites%2Fquick-quiz-v2%2Fversions%2F6a2b1ff55b72d898
+[debug] [2025-11-14T03:53:43.975Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/channels/live/releases {}
+[debug] [2025-11-14T03:53:44.568Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/channels/live/releases 200
+[debug] [2025-11-14T03:53:44.569Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/quick-quiz-v2/channels/live/releases {"name":"projects/167634377622/sites/quick-quiz-v2/channels/live/releases/1763092423973000","version":{"name":"projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898","status":"FINALIZED","config":{"headers":[{"headers":{"X-XSS-Protection":"1; mode=block","X-Frame-Options":"DENY","X-Content-Type-Options":"nosniff"},"glob":"**"},{"headers":{"Cache-Control":"max-age=31536000"},"glob":"**/*.@(jpg|jpeg|gif|png|svg|webp|js|css)"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-11-14T03:53:42.438626Z","createUser":{"email":"nurifatemajannat@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKlHHMM5BIx_Cyx4pgW7asGol48h8khLxvFNiYsg7ZDz0JqqQ=mo"},"finalizeTime":"2025-11-14T03:53:43.985131Z","finalizeUser":{"email":"nurifatemajannat@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKlHHMM5BIx_Cyx4pgW7asGol48h8khLxvFNiYsg7ZDz0JqqQ=mo"}},"type":"DEPLOY","releaseTime":"2025-11-14T03:53:43.973Z","releaseUser":{"email":"nurifatemajannat@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKlHHMM5BIx_Cyx4pgW7asGol48h8khLxvFNiYsg7ZDz0JqqQ=mo"}}
+[debug] [2025-11-14T03:53:44.569Z] [hosting] release: {"name":"projects/167634377622/sites/quick-quiz-v2/channels/live/releases/1763092423973000","version":{"name":"projects/167634377622/sites/quick-quiz-v2/versions/6a2b1ff55b72d898","status":"FINALIZED","config":{"headers":[{"headers":{"X-XSS-Protection":"1; mode=block","X-Frame-Options":"DENY","X-Content-Type-Options":"nosniff"},"glob":"**"},{"headers":{"Cache-Control":"max-age=31536000"},"glob":"**/*.@(jpg|jpeg|gif|png|svg|webp|js|css)"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-11-14T03:53:42.438626Z","createUser":{"email":"nurifatemajannat@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKlHHMM5BIx_Cyx4pgW7asGol48h8khLxvFNiYsg7ZDz0JqqQ=mo"},"finalizeTime":"2025-11-14T03:53:43.985131Z","finalizeUser":{"email":"nurifatemajannat@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKlHHMM5BIx_Cyx4pgW7asGol48h8khLxvFNiYsg7ZDz0JqqQ=mo"}},"type":"DEPLOY","releaseTime":"2025-11-14T03:53:43.973Z","releaseUser":{"email":"nurifatemajannat@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKlHHMM5BIx_Cyx4pgW7asGol48h8khLxvFNiYsg7ZDz0JqqQ=mo"}}
+[info] ✔  hosting[quick-quiz-v2]: release complete 
+[info] 
+[info] ✔  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/quick-quiz-v2/overview
+[info] Hosting URL: https://quick-quiz-v2.web.app

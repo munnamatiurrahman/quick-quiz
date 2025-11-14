@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Quiz - হোম</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&family=Hind+Siliguri:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.png" alt="Quick Quiz Logo">
+                <span>Quick Quiz</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">হোম</a>
+                <a href="login.html" class="nav-link" id="loginLink">লগইন</a>
+                <a href="signup.html" class="nav-link" id="signupLink">সাইন আপ</a>
+                <a href="admin.html" class="nav-link" id="adminLink" style="display:none;">অ্যাডমিন</a>
+                <button id="themeToggle" class="theme-btn">🌙</button>
+                <button id="logoutBtn" class="logout-btn" style="display:none;">লগআউট</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Quick Quiz প্ল্যাটফর্মে স্বাগতম</h1>
+                <p class="hero-subtitle">মজাদার এবং ইন্টারেক্টিভ way তে পরীক্ষা দিন</p>
+                
+                <div class="exam-options">
+                    <div class="option-card" onclick="selectExamType('full')">
+                        <div class="card-icon">📊</div>
+                        <h3>ফুল এক্সাম</h3>
+                        <p>সম্পূর্ণ পরীক্ষা (৬০টি MCQ)</p>
+                        <ul>
+                            <li>বাংলা - ২০টি</li>
+                            <li>ইংরেজি - ২০টি</li>
+                            <li>সাধারণ জ্ঞান - ২০টি</li>
+                        </ul>
+                    </div>
+
+                    <div class="option-card" onclick="selectExamType('subject')">
+                        <div class="card-icon">📚</div>
+                        <h3>সাবজেক্ট এক্সাম</h3>
+                        <p>একটি সাবজেক্টের উপর ৫০টি MCQ</p>
+                        <ul>
+                            <li>বাংলা</li>
+                            <li>ইংরেজি</li>
+                            <li>সাধারণ জ্ঞান</li>
+                        </ul>
+                    </div>
+
+                    <div class="option-card" onclick="selectExamType('chapter')">
+                        <div class="card-icon">📖</div>
+                        <h3>চ্যাপ্টার এক্সাম</h3>
+                        <p>নির্দিষ্ট চ্যাপ্টারের উপর ৩০টি MCQ</p>
+                        <ul>
+                            <li>বাংলা - সোমাস</li>
+                            <li>বাংলা - কারক</li>
+                            <li>আরও অনেক...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="examConfig" class="exam-config" style="display:none;">
+                    <div class="config-section">
+                        <label for="departmentSelect">ডিপার্টমেন্ট নির্বাচন করুন:</label>
+                        <select id="departmentSelect" class="form-select">
+                            <option value="">সাধারণ</option>
+                            <option value="mechanical">মেকানিক্যাল</option>
+                            <option value="civil">সিভিল</option>
+                            <option value="electrical">ইলেকট্রিক্যাল</option>
+                        </select>
+                    </div>
+
+                    <div class="config-section" id="subjectSection" style="display:none;">
+                        <label for="subjectSelect">সাবজেক্ট নির্বাচন করুন:</label>
+                        <select id="subjectSelect" class="form-select">
+                            <option value="">সিলেক্ট করুন</option>
+                        </select>
+                    </div>
+
+                    <div class="config-section" id="chapterSection" style="display:none;">
+                        <label for="chapterSelect">চ্যাপ্টার নির্বাচন করুন:</label>
+                        <select id="chapterSelect" class="form-select">
+                            <option value="">সিলেক্ট করুন</option>
+                        </select>
+                    </div>
+
+                    <button id="startExamBtn" class="start-btn" onclick="startExam()">পরীক্ষা শুরু করুন</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html> 

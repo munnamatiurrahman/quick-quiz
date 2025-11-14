@@ -1,0 +1,32 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow authenticated users to read all files
+    match /{allPaths=**} {
+      allow read: if request.auth != null;
+    }
+
+    // Uploads folder - users can upload, admins can manage
+    match /uploads/{fileName} {
+      allow write: if request.auth != null && 
+        request.auth.uid != null &&
+        request.resource.size < 10 * 1024 * 1024 && // 10MB limit
+        request.resource.contentType.matches('application/.*json');
+      allow delete: if request.auth != null && 
+        exists(/databases/(default)/documents/users/$(request.auth.uid)) && 
+        get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // General files - only admins can upload
+    match /files/{fileName} {
+      allow write: if request.auth != null && 
+        exists(/databases/(default)/documents/users/$(request.auth.uid)) && 
+        get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Fallback rule
+    match /{allPaths=**} {
+      allow write: if false;
+    }
+  }
+} 

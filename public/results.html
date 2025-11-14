@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ফলাফল - Quick Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/results.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&family=Hind+Siliguri:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.png" alt="Quick Quiz Logo">
+                <span>Quick Quiz - ফলাফল</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">হোম</a>
+                <button id="themeToggle" class="theme-btn">🌙</button>
+                <button id="logoutBtn" class="logout-btn">লগআউট</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="results-container">
+            <!-- Results Header -->
+            <div class="results-header">
+                <h1>পরীক্ষার ফলাফল</h1>
+                <p id="examSummary" class="exam-summary">ফলাফল লোড হচ্ছে...</p>
+            </div>
+
+            <!-- Score Cards -->
+            <div class="score-cards">
+                <div class="score-card total-score">
+                    <div class="score-icon">🏆</div>
+                    <div class="score-info">
+                        <h3>মোট স্কোর</h3>
+                        <div id="totalScore" class="score-value">0</div>
+                        <div class="score-max">/ <span id="maxScore">0</span></div>
+                    </div>
+                </div>
+
+                <div class="score-card correct">
+                    <div class="score-icon">✅</div>
+                    <div class="score-info">
+                        <h3>সঠিক উত্তর</h3>
+                        <div id="correctCount" class="score-value">0</div>
+                        <div class="score-percentage" id="correctPercentage">0%</div>
+                    </div>
+                </div>
+
+                <div class="score-card wrong">
+                    <div class="score-icon">❌</div>
+                    <div class="score-info">
+                        <h3>ভুল উত্তর</h3>
+                        <div id="wrongCount" class="score-value">0</div>
+                        <div class="score-percentage" id="wrongPercentage">0%</div>
+                    </div>
+                </div>
+
+                <div class="score-card skipped">
+                    <div class="score-icon">⏭️</div>
+                    <div class="score-info">
+                        <h3>স্কিপড</h3>
+                        <div id="skippedCount" class="score-value">0</div>
+                        <div class="score-percentage" id="skippedPercentage">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="performance-metrics">
+                <div class="metric-card">
+                    <h4>⏱️ সময় ব্যবহৃত</h4>
+                    <div id="timeTaken" class="metric-value">00:00</div>
+                </div>
+                <div class="metric-card">
+                    <h4>📊 দক্ষতা হার</h4>
+                    <div id="efficiency" class="metric-value">0%</div>
+                </div>
+                <div class="metric-card">
+                    <h4>📈 সঠিকতার হার</h4>
+                    <div id="accuracy" class="metric-value">0%</div>
+                </div>
+                <div class="metric-card">
+                    <h4>⭐ গড় স্কোর</h4>
+                    <div id="averageScore" class="metric-value">0</div>
+                </div>
+            </div>
+
+            <!-- Detailed Analysis -->
+            <div class="detailed-analysis">
+                <h3>বিস্তারিত বিশ্লেষণ</h3>
+                
+                <!-- Subject-wise Performance -->
+                <div class="analysis-section">
+                    <h4>সাবজেক্ট অনুযায়ী পারফরমেন্স</h4>
+                    <div id="subjectPerformance" class="performance-bars">
+                        <!-- Subject performance bars will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Time Analysis -->
+                <div class="analysis-section">
+                    <h4>সময় বিশ্লেষণ</h4>
+                    <div class="time-analysis">
+                        <div class="time-item">
+                            <span>প্রশ্ন প্রতি গড় সময়:</span>
+                            <span id="avgTimePerQuestion">0s</span>
+                        </div>
+                        <div class="time-item">
+                            <span>দ্রুততম উত্তর:</span>
+                            <span id="fastestAnswer">0s</span>
+                        </div>
+                        <div class="time-item">
+                            <span>সবচেয়ে ধীর উত্তর:</span>
+                            <span id="slowestAnswer">0s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button onclick="viewDetailedReview()" class="action-btn primary">
+                    📋 বিস্তারিত রিভিউ দেখুন
+                </button>
+                <button onclick="takeNewExam()" class="action-btn secondary">
+                    🎯 নতুন পরীক্ষা দিন
+                </button>
+                <button onclick="downloadResults()" class="action-btn outline">
+                    📥 ফলাফল ডাউনলোড করুন
+                </button>
+            </div>
+
+            <!-- Detailed Review Section -->
+            <div id="detailedReview" class="detailed-review" style="display: none;">
+                <h3>বিস্তারিত রিভিউ</h3>
+                <div id="reviewQuestions" class="review-questions">
+                    <!-- Questions with answers will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/results.js"></script>
+</body>
+</html> 

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন প্যানেল - Quick Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&family=Hind+Siliguri:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.png" alt="Quick Quiz Logo">
+                <span>Quick Quiz - Admin</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">হোম</a>
+                <a href="admin.html" class="nav-link active">অ্যাডমিন</a>
+                <button id="themeToggle" class="theme-btn">🌙</button>
+                <button id="logoutBtn" class="logout-btn">লগআউট</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1>অ্যাডমিন কন্ট্রোল প্যানেল</h1>
+                <p>ব্যবহারকারী এবং প্রশ্নব্যাংক ম্যানেজ করুন</p>
+            </div>
+
+            <div id="loadingScreen" class="loading-screen">
+                <div class="loading-spinner"></div>
+                <p>ফায়ারবেস লোড হচ্ছে...</p>
+            </div>
+
+            <div id="adminContent" class="admin-content" style="display: none;">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="openTab('users')">ব্যবহারকারী ম্যানেজমেন্ট</button>
+                    <button class="tab-btn" onclick="openTab('questions')">প্রশ্নব্যাংক</button>
+                    <button class="tab-btn" onclick="openTab('upload')">JSON আপলোড</button>
+                    <button class="tab-btn" onclick="openTab('stats')">স্ট্যাটিস্টিক্স</button>
+                </div>
+
+                <!-- Users Management Tab -->
+                <div id="users" class="tab-content active">
+                    <div class="section-header">
+                        <h3>ব্যবহারকারী অনুরোধ</h3>
+                        <p>নতুন ব্যবহারকারীদের অনুমোদন দিন</p>
+                    </div>
+                    <div id="pendingUsers" class="users-grid">
+                        <div class="loading">লোড হচ্ছে...</div>
+                    </div>
+
+                    <div class="section-header">
+                        <h3>সমস্ত ব্যবহারকারী</h3>
+                        <p>সকল নিবন্ধিত ব্যবহারকারী</p>
+                    </div>
+                    <div id="allUsers" class="users-grid">
+                        <div class="loading">লোড হচ্ছে...</div>
+                    </div>
+                </div>
+
+                <!-- Questions Management Tab -->
+                <div id="questions" class="tab-content">
+                    <div class="section-header">
+                        <h3>প্রশ্নব্যাংক ম্যানেজমেন্ট</h3>
+                        <p>সমস্ত প্রশ্ন দেখুন এবং ম্যানেজ করুন</p>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <select id="subjectFilter" class="form-select">
+                            <option value="">সব সাবজেক্ট</option>
+                        </select>
+                        <button onclick="loadQuestions()" class="filter-btn">ফিল্টার প্রয়োগ করুন</button>
+                    </div>
+
+                    <div class="questions-stats">
+                        <div class="stat-card">
+                            <h4>মোট প্রশ্ন</h4>
+                            <span id="totalQuestions">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>বাংলা</h4>
+                            <span id="banglaQuestions">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>ইংরেজি</h4>
+                            <span id="englishQuestions">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>সাধারণ জ্ঞান</h4>
+                            <span id="gkQuestions">0</span>
+                        </div>
+                    </div>
+
+                    <div id="questionsList" class="questions-list">
+                        <div class="loading">প্রশ্ন লোড হচ্ছে...</div>
+                    </div>
+                </div>
+
+                <!-- JSON Upload Tab -->
+                <div id="upload" class="tab-content">
+                    <div class="section-header">
+                        <h3>JSON ফাইল আপলোড</h3>
+                        <p>নতুন প্রশ্ন JSON ফাইল আকারে আপলোড করুন</p>
+                    </div>
+
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="jsonFile">JSON ফাইল সিলেক্ট করুন</label>
+                            <input type="file" id="jsonFile" accept=".json" class="file-input">
+                            <small>ফরম্যাট: [{"q": "প্রশ্ন", "opts": ["option1", "option2", "option3", "option4"], "ans": 0, "rationale": "ব্যাখ্যা", "subject": "bangla", "chapter": "chapter"}]</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="uploadSubject">সাবজেক্ট</label>
+                            <select id="uploadSubject" class="form-select" required>
+                                <option value="">সিলেক্ট করুন</option>
+                                <option value="bangla">বাংলা</option>
+                                <option value="english">ইংরেজি</option>
+                                <option value="gk">সাধারণ জ্ঞান</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="uploadChapter">চ্যাপ্টার</label>
+                            <input type="text" id="uploadChapter" class="form-input" required placeholder="চ্যাপ্টারের নাম">
+                        </div>
+
+                        <button id="uploadJSONBtn" class="upload-btn">আপলোড এবং প্রসেস করুন</button>
+                        
+                        <div id="uploadProgress" class="upload-progress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <span class="progress-text">0%</span>
+                        </div>
+
+                        <div id="uploadMessage" class="upload-message"></div>
+                    </div>
+                </div>
+
+                <!-- Statistics Tab -->
+                <div id="stats" class="tab-content">
+                    <div class="section-header">
+                        <h3>প্ল্যাটফর্ম স্ট্যাটিস্টিক্স</h3>
+                        <p>সর্বশেষ ব্যবহার এবং পারফরমেন্স ডেটা</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card large">
+                            <h4>মোট ব্যবহারকারী</h4>
+                            <span id="totalUsers">0</span>
+                        </div>
+                        <div class="stat-card large">
+                            <h4>অনুমোদিত ব্যবহারকারী</h4>
+                            <span id="approvedUsers">0</span>
+                        </div>
+                        <div class="stat-card large">
+                            <h4>পেন্ডিং অনুরোধ</h4>
+                            <span id="pendingCount">0</span>
+                        </div>
+                        <div class="stat-card large">
+                            <h4>মোট পরীক্ষা</h4>
+                            <span id="totalExams">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="js/firebase-config.js"></script>
+
+    <!-- Admin Script -->
+    <script src="js/admin.js"></script>
+</body>
+</html>
